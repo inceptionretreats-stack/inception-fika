@@ -21,7 +21,7 @@
 .status i{animation:fika-open-pulse 2.7s ease-in-out infinite}
 .motion-reveal{opacity:0;translate:0 34px;filter:blur(3px);transition:opacity .85s var(--ease-out) var(--reveal-delay,0ms),translate .95s var(--ease-out) var(--reveal-delay,0ms),filter .9s var(--ease-out) var(--reveal-delay,0ms)}
 .motion-reveal.motion-heading{clip-path:inset(0 0 100% 0);translate:0 42px;transition:clip-path 1.1s var(--ease-out),translate 1.1s var(--ease-out),opacity .5s,filter .7s}
-.motion-visible{opacity:1;translate:0 0;filter:blur(0)}.motion-heading.motion-visible{clip-path:inset(-10% -5% -15% -5%)}
+.motion-visible{opacity:1;translate:0 0;filter:blur(0)}.motion-reveal.motion-heading.motion-visible{clip-path:inset(-10% -5% -15% -5%);translate:0 0}
 .motion-reveal mark{background-size:0 100%;background-repeat:no-repeat;transition:background-size .85s var(--ease-out) .35s;box-decoration-break:clone;-webkit-box-decoration-break:clone}.motion-visible mark{background-size:100% 100%}
 .timeline-bakes img{transition:opacity .5s,filter .5s,scale .5s,rotate .65s var(--ease-spring)}.timeline-bakes>div:not(.gone):hover img{scale:1.09;rotate:-7deg}.timeline-bakes .gone img{scale:.88;rotate:9deg}.timeline-bakes .baking img{translate:0 9px}
 .timeline output{transition:left .12s linear}.timeline input::-webkit-slider-thumb{transition:height .3s}.timeline:focus-within output{box-shadow:0 0 0 3px var(--yellow),0 10px 15px #2b19111a}
