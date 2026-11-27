@@ -22,7 +22,17 @@ npm run dev
 - Box builder with tap/drag addition, quantities, removal, total, shop and pickup time
 - One shared cake builder with cake-specific flavours, lead times and size pricing
 - Interactive biteable footer wordmark and working local information dialogs
-- Local basket persistence, mobile navigation and reduced-motion support
+- Validated local basket persistence, including custom cakes, quantities and pickup choices
+- Mobile navigation with a direct order link, keyboard dismissal and reduced-motion support
+- Shared accessible dialogs with keyboard focus containment, Escape dismissal and focus return
+
+## Source structure
+
+`Experience.jsx` owns the animated bakery scenes; `Details.jsx` contains the reviews, journal, FAQs and footer. `data.js` holds the menu and shop content. `useBasket.js` owns basket validation, legacy storage migration and persistence, while `Modal.jsx` provides the shared dialog behavior. Page composition and the menu/order controls remain in `main.jsx`; decorative motion is isolated in `motion.js` and `motion.css`.
+
+## Functional verification
+
+Checked the main interactions in Chrome at desktop, tablet, phone, 320 px phone and short landscape sizes, plus Firefox desktop and WebKit phone emulation. Coverage includes the bite cycles, pinned story states, menu categories/search/allergens, brew calculator, cake sizes/prices, basket recovery and reload persistence, pickup choices, local checkout, FAQ/journal dialogs, review dragging, mobile navigation, keyboard focus and reduced motion. All 28 grouped checks passed after targeted fixes; build output also passed.
 
 ## Motion matching
 
