@@ -22,6 +22,14 @@ npm run dev
 - Cake flavour, size and message builder
 - Local basket persistence, mobile navigation and reduced-motion support
 
+## Motion matching
+
+The supplied recording and live reference were compared over time and at multiple scroll positions. The React version now includes masked headline entrances, a springing and floating pastry, scalloped bites with flying crumbs, a next-bake cycle, and pointer tilt. The four-step morning story stays pinned while its clock, photos, pastry cutouts and captions advance with scrolling. Buttons can also select each step directly.
+
+The menu plate animates between items; photographs move at different scroll speeds; cards and section headings enter in staggered sequences. The full cake scene includes flavour and size choices, a message flag, a fork and bite interaction, and animated price changes. The statistics count up on entry, pastries float above the crumb line, and additions fly into the preorder box. Header, dialog, toast, underline and button motion follows the same timing language.
+
+Scroll handlers schedule one frame at a time and repeating decorative animations pause offscreen. Reduced-motion preferences remove pinning and repeating animations while keeping all content and controls available.
+
 The pre-order is a frontend portfolio demonstration: it saves the basket in this browser and does not send real orders, reservations, messages or payments. No backend or payment credentials are required.
 
 ## Reference assets
