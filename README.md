@@ -15,11 +15,13 @@ npm run dev
 
 - Six-bite pastry hero, mouse tilt and next-bake state
 - Arrival-time slider with real bake availability
-- Three-step bakery story; tabbed menu and selected-product plate
+- Four-step pinned bakery story; tabbed menu and selected-product plate with allergen details
 - Searchable full menu with vegan filter and allergen details
-- Coffee details, journal articles and FAQ dialogs
+- Coffee details and adjustable cups/coffee/water brew guide
+- Draggable customer-note board, feature-and-stack journal, and eight categorized FAQs
 - Box builder with tap/drag addition, quantities, removal, total, shop and pickup time
-- Cake flavour, size and message builder
+- One shared cake builder with cake-specific flavours, lead times and size pricing
+- Interactive biteable footer wordmark and working local information dialogs
 - Local basket persistence, mobile navigation and reduced-motion support
 
 ## Motion matching
@@ -31,6 +33,8 @@ The menu plate animates between items; photographs move at different scroll spee
 Scroll handlers schedule one frame at a time and repeating decorative animations pause offscreen. Reduced-motion preferences remove pinning and repeating animations while keeping all content and controls available.
 
 The pre-order is a frontend portfolio demonstration: it saves the basket in this browser and does not send real orders, reservations, messages or payments. No backend or payment credentials are required.
+
+The main-page fidelity pass restores the reference container width and large hero type, a compact mobile hero with a separate full-width ticket, and the mobile menu order of plate, product details, wrapped category tabs and list. Heading reveals observe their layout wrappers so clipped text can reliably enter. Review quotes are identified as sample reference content rather than independently verified customer feedback.
 
 ## Reference assets
 

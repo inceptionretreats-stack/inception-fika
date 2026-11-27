@@ -36,8 +36,8 @@ export function usePageMotion() {
     function start() {
       dispose();
       if (preference.matches) return;
-      const roots = [...document.querySelectorAll('.section-heading, .bean-grid, .shop-grid, .journal-grid, .faq-grid, .footer-top')];
-      const elements = [...document.querySelectorAll('.eyebrow, .section-heading h2, .section-heading > p, .section-heading > div, .menu-paper, .plate-wrap, .coffee-section h2, .coffee-intro, .bean-card, .shop-grid article, .order-paper, .journal-grid button, .faq-grid > h2, .faq details, .footer-top > div')];
+      const roots = [...document.querySelectorAll('.section-heading, .bean-grid, .shop-grid, .journal-grid, .journal-stories, .notes-board, .faq-grid, .footer-links')];
+      const elements = [...document.querySelectorAll('.eyebrow, .section-heading h2, .section-heading > p, .section-heading > div, .menu-paper, .plate-wrap, .coffee-section h2, .coffee-intro, .bean-card, .shop-grid article, .order-paper, .journal-grid button, .journal-stories button, .review-note, .faq-intro > h2, .faq details, .footer-links > div')];
       elements.forEach(element => {
         element.classList.add('motion-reveal');
         if (element.matches('h2')) element.classList.add('motion-heading');
@@ -45,18 +45,25 @@ export function usePageMotion() {
         const siblings = group ? elements.filter(item => group.contains(item) && item.parentNode === element.parentNode) : [];
         element.style.setProperty('--reveal-delay', `${Math.max(0, siblings.indexOf(element)) * 85}ms`);
       });
+      // A fully clipped heading has no intersection area. Observe its layout wrapper,
+      // then reveal the heading itself, so the text cannot stay permanently hidden.
+      const revealTargets = new Map();
+      elements.forEach(element => {
+        const target = element.classList.contains('motion-heading') ? element.parentElement : element;
+        revealTargets.set(target, [...(revealTargets.get(target) || []), element]);
+      });
       const observer = new IntersectionObserver(entries => {
         entries.forEach(entry => {
           if (!entry.isIntersecting) return;
-          entry.target.classList.add('motion-visible');
+          revealTargets.get(entry.target)?.forEach(element => element.classList.add('motion-visible'));
           observer.unobserve(entry.target);
         });
       }, { threshold: 0.08, rootMargin: '0px 0px -35px 0px' });
-      elements.forEach(element => observer.observe(element));
+      revealTargets.forEach((_, target) => observer.observe(target));
       const sceneObserver = new IntersectionObserver(entries => entries.forEach(entry => entry.target.classList.toggle('scene-active', entry.isIntersecting)), { rootMargin: '80px' });
       const scenes = [...document.querySelectorAll('.animated-hero, .animated-count, .cakes-section')];
       scenes.forEach(element => sceneObserver.observe(element));
-      const media = [...document.querySelectorAll('.coffee-collage img, .stats img, .shop-grid article > img, .journal-grid img, .cake-scene-visual')];
+      const media = [...document.querySelectorAll('.coffee-collage img, .stats img, .shop-grid article > img, .journal-grid img, .journal-stories img, .cake-scene-visual')];
       const sections = [...document.querySelectorAll('.coffee-section, .numbers, .cakes-section')];
       const header = document.querySelector('.site-header');
       let scheduled = 0;
